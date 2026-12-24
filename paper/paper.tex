@@ -1,0 +1,160 @@
+\documentclass[11pt,onecolumn,draftclsnofoot]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\linespread{1.04}
+\begin{document}
+\title{Twenty-Six Convex Bodies That Cannot Be\\ Taken Apart With Two Hands}
+\author{dIHlHIb (GitHub)\qquad 24 December 2026}
+\maketitle
+
+\begin{abstract}
+We give 26 convex polyhedra in three-dimensional space, with disjoint interiors and integer vertices, that cannot be taken apart with two hands: for every division of the bodies into two nonempty groups, neither group can be moved as a rigid body relative to the other, not even slightly, by any combination of translations and rotations. The smallest number for which we found such an example in the literature is 30, in a construction of Snoeyink and Stolfi (1994). Abrahamsen and Halperin asked whether fewer than 30 convex objects suffice; the example answers this with yes. The proof is a list of 1419 cases that covers all $2^{25}-1=33\,554\,431$ divisions. Each case is settled by seven contacts and the signs of seven integer determinants. Two short programs check the list exactly in a few seconds. We also show that this example is minimal in one limited sense: if any one of the 26 bodies is removed, some other body can start to move by itself. We do not know the smallest possible number of bodies.
+\end{abstract}
+
+\section{The question}
+Snoeyink and Stolfi \cite{SS} study finite sets $C$ of convex sets in Euclidean space, with disjoint interiors. In their definition, $C$ can be taken apart \emph{with $k$ hands} if it can be divided into $k$ groups $C_1,\dots,C_k$ so that some two objects can be moved arbitrarily far apart by rigid motions of the objects, the interiors staying disjoint at all times and no relative motion occurring inside any group. Bodies may touch. Motions may combine translations and rotations and may depend on time in any continuous way. For $k=2$ the question is whether some nonempty proper subset can be moved away as one rigid body while the rest stays fixed.
+
+If only translations are allowed, two hands always suffice for five or fewer bodies, and there are six bodies for which they do not \cite{SS}. For arbitrary rigid motions Snoeyink and Stolfi gave 30 congruent sticks, arranged with the rotational symmetry of a dodecahedron, and checked by a floating-point computation over the subsets that no proper subset can move even infinitesimally. Abrahamsen and Halperin \cite[Section 5]{AH} describe this example and pose
+
+\smallskip
+\noindent\emph{Problem 3DIntrelockedFewerThan30 (sic): Does there exist a configuration with fewer than 30 convex objects that cannot be taken apart by two hands?}
+
+\begin{theorem}\label{main}
+There are 26 compact convex polyhedra with nonempty, pairwise disjoint interiors in $\mathbf{R}^3$ such that, for every division into two nonempty groups $A$ and $B$,
+\begin{enumerate}
+\item[(a)] every infinitesimal rigid motion of $A$ against $B$ that respects all contacts between them is zero;
+\item[(b)] the given position of $A$ relative to $B$ is isolated among all positions in which the interiors are disjoint.
+\end{enumerate}
+In particular the 26 bodies cannot be taken apart with two hands, and no group can be moved at all relative to the rest.
+\end{theorem}
+
+This is stronger than the question requires, since a set could also be inseparable while its groups have some play. It answers the question for closed bodies that may touch, which is the setting of \cite{SS}. As in \cite{SS}, the contacts are essential. Unlike the 30 sticks, the 26 bodies are not congruent. The theorem says nothing about three hands, and gives no lower bound; the number needed for rigid motions lies between 6 and 26, the lower end because one of at most five convex bodies can always be translated away \cite{SS}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{../figures/assembly.png}
+\caption{Left: the 26 bodies. Colours show the five interlaced ``twisted tetrahedra'' of the pattern of Snoeyink and Stolfi, each of which has lost up to two of its six sticks. Right: one division, with bodies 0--12 in orange and 13--25 in grey. The seven dots mark the contacts 101, 56, 48, 4, 50, 96, 66 of Table~\ref{data}, which block it. The dots are drawn on top; most of these contacts are hidden from this side.}
+\label{fig}
+\end{figure}
+
+\section{The bodies}\label{bodies}
+All data are integers and are printed in Table~\ref{data}. A \emph{patch} is given by two integer vectors $x$ and $n\neq0$. It is the convex hull of the six points
+\begin{equation}\label{patch}
+  P\pm e_k\times n\quad(k=1,2,3),\qquad P=10^6x,
+\end{equation}
+where $e_1,e_2,e_3$ are the unit vectors. The six points lie in the plane through $P$ with normal $n$. The map $v\mapsto v\times n$ has rank two, so the patch is two-dimensional, and by symmetry $P$ is in its relative interior.
+
+Table~\ref{data} lists 113 patches that belong to two bodies $i<j$, and 34 further patches that belong to one body. \emph{Body $k$ is the convex hull of all its patches}, for $k=0,\dots,25$. Every body has ten patches, given by 60 points; some of these points lie inside a patch and are not vertices of the body. The file \texttt{data/bodies.txt} lists all 60 points explicitly. Write $V_k$ for the set of points of body $k$.
+
+\begin{lemma}\label{geom}
+The bodies have nonempty, pairwise disjoint interiors. For each of the 113 contacts $(i,j,x,n)$ the plane $n\cdot p=n\cdot P$ separates body $i$ from body $j$, with $n$ pointing from $i$ to $j$. Both bodies contain the patch, and neither lies in the plane.
+\end{lemma}
+\begin{IEEEproof}
+There are $\binom{26}{2}=325$ pairs. For the 113 contact pairs the integer inequalities
+\[
+ \min_{V_i} n\cdot p<\max_{V_i}n\cdot p=n\cdot P=\min_{V_j}n\cdot p<\max_{V_j}n\cdot p
+\]
+hold. For the other 212 pairs the file \texttt{data/separations.txt} gives an integer vector $n$ with $\max_{V_i}n\cdot p<\min_{V_j}n\cdot p$. These inequalities are checked by the programs and extend to convex hulls. A body that contains a two-dimensional patch and a point outside its plane has nonempty interior.
+\end{IEEEproof}
+
+\section{Seven contacts that block a division}
+Let the bodies be divided into a moving group $A$ and a fixed group $B$. Fixing $B$ is no restriction, because only the relative motion matters. For a contact $(i,j,x,n)$ with one body in each group, put $\sigma=1$ if $i\in A$ and $\sigma=-1$ if $j\in A$. Then $\sigma n$ points from the moving body to the fixed one. Define the row vector
+\[
+  w=\sigma\,(n,\;x\times n)\in\mathbf{Z}^6 .
+\]
+
+\begin{lemma}\label{first}
+There is a neighbourhood of the identity such that every rigid motion $p\mapsto Rp+t$ in it that leaves the interiors of $A$ and $B$ disjoint satisfies $\sigma n\cdot(RP+t-P)\le0$ for this contact.
+\end{lemma}
+\begin{IEEEproof}
+The fixed body contains the patch, which is a two-dimensional neighbourhood of $P$ in the contact plane, and a point strictly on the side to which $\sigma n$ points. By convexity it contains all points of that side close to $P$. If $\sigma n\cdot(RP+t-P)>0$ and the motion is close to the identity, then $RP+t$ is an interior point of the fixed body. The point $P$ is a limit of interior points of the moving body. Hence some interior point of the moving body is carried into the interior of the fixed body.
+\end{IEEEproof}
+
+\begin{lemma}\label{seven}
+Suppose that seven contacts between $A$ and $B$ have rows $w_1,\dots,w_7$ that span $\mathbf{R}^6$ and satisfy $\sum_r h_rw_r=0$ with all $h_r>0$. Then (a) and (b) of Theorem~\ref{main} hold for this division.
+\end{lemma}
+\begin{IEEEproof}
+An infinitesimal motion with velocity $p\mapsto v+\omega\times p$ respects the contacts only if $\sigma n\cdot(v+\omega\times P)\le 0$ for each of them. With $y=(v,10^6\omega)$ this reads $w_r\cdot y\le0$, because $n\cdot(\omega\times x)=\omega\cdot(x\times n)$. Since $\sum_rh_r\,(w_r\cdot y)=0$ and all $h_r$ are positive, $w_r\cdot y=0$ for all $r$. The rows span, so $y=0$. This is (a).
+
+Suppose (b) fails. Then there are allowed positions $(R_m,t_m)\ne(I,0)$ converging to $(I,0)$. Let $\delta_m$ be the Euclidean norm of $(R_m-I,t_m)$. After passing to a subsequence, $(R_m-I,t_m)/\delta_m$ converges to some $(D,v)$ of norm one. From $R_m^{T}R_m=I$ we get
+\[
+ (R_m-I)+(R_m-I)^{T}=-(R_m-I)^{T}(R_m-I),
+\]
+and the right side is of order $\delta_m^2$. So $D$ is skew-symmetric and $Dp=\omega\times p$ for some $\omega$. Divide the inequality of Lemma~\ref{first} by $\delta_m$ and let $m\to\infty$. This gives $\sigma n\cdot(v+\omega\times P)\le0$ for the seven contacts, and by the first part $(D,v)=0$, a contradiction.
+\end{IEEEproof}
+
+A continuous motion that starts at an isolated position never leaves it. No assumption on speed or smoothness is needed.
+
+The test itself is a computation with integers. Let $\Delta_r$ be the $6\times6$ determinant of the rows without $w_r$. Expanding $7\times7$ determinants with a repeated column gives $\sum_r(-1)^r\Delta_rw_r=0$. So \emph{the hypothesis of Lemma~\ref{seven} holds exactly when the seven numbers $(-1)^r\Delta_r$ are nonzero and have the same sign}.
+
+\section{All divisions}
+Exchanging $A$ and $B$ does not change the question, so there are $2^{25}-1=33\,554\,431$ divisions. The seven rows depend only on the bodies that occur in the seven contacts. One choice of contacts therefore blocks all divisions that agree on those bodies. The file \texttt{data/certificate.txt} has 1419 lines. Each line assigns to every body one of the letters M (moving), F (fixed) or * (either) and names seven contacts. For example, the line
+\begin{center}
+\texttt{***MMMMMM***MF*****F******\quad 101 56 48 4 50 96 66}
+\end{center}
+treats at once the $2^{17}$ divisions in which bodies 3--8 and 12 are in one group and bodies 13 and 19 in the other. The division in Figure~\ref{fig} is one of them.
+
+\begin{lemma}\label{cover}
+On every line the seven contacts join an M-body to an F-body and pass the test of Lemma~\ref{seven}. Every division belongs to exactly one line.
+\end{lemma}
+\begin{IEEEproof}
+This is a finite computation, done twice by programs that share no code.
+
+\emph{Program 1} (Python, exact fractions) solves for the vector $h$ by elimination and checks $h>0$, rank six and $\sum h_rw_r=0$. For any two lines it checks that some body has the letter M in one and F in the other, also after exchanging M and F in one of the two lines. So no division is on two lines. A line with $s$ stars contains $2^s$ divisions, and the sum of these numbers is $33\,554\,431$. So no division is missing.
+
+\emph{Program 2} (C, integers of 128 bits with bounds that exclude overflow) computes the signs of the seven determinants by Laplace expansion. It then lists all divisions of all lines one by one, and checks that each of the $33\,554\,431$ divisions is met exactly once.
+\end{IEEEproof}
+
+Theorem~\ref{main} follows from Lemmas~\ref{geom}, \ref{seven} and~\ref{cover}. Both programs also check Lemma~\ref{geom}. Together they take a few seconds of computing time. They reject the data after each of nine kinds of deliberate damage, for instance a patch corner moved by one unit or one line removed.
+
+\section{Removing one more body}
+\begin{proposition}\label{loose}
+For each of the 26 bodies $d$ there is another body $k$ that can move by itself, at least a little, after $d$ is removed and the other 24 bodies are held fixed.
+\end{proposition}
+\begin{IEEEproof}
+The file \texttt{data/loosening.txt} gives for each $d$ a body $k$ and integer vectors $v,\omega$ with the following property. For every remaining contact of body $k$, with normal $\nu$ pointing out of body $k$, and for every point $p\in V_k$ in the contact plane, $\nu\cdot(v+\omega\times p)<0$. Move body $k$ by the rotations and translations with this initial velocity. For small positive times the points of $V_k$ in a contact plane move strictly to the inner side, and the other points of $V_k$ stay there. So body $k$ is strictly separated from its former neighbours. The remaining bodies had positive distance from it.
+\end{IEEEproof}
+
+So the property in Theorem~\ref{main} is lost when any body is deleted and the others are kept unchanged. This does not show that the remaining 25 bodies can be taken apart, and it does not exclude an example with 25 or fewer bodies of other shapes.
+
+\section{How the example was found}
+We started from the pattern of Snoeyink and Stolfi: 30 segments, the images of one segment under the 60 rotations of a dodecahedron, and for each segment ten neighbours with a separating plane. We computed a contact point on each of the 150 planes in floating-point arithmetic and rounded points and normals to integers. Each body was then defined as the convex hull of its ten small patches. This leaves the approximate symmetry intact but makes all later steps exact. Four sticks were deleted, and a tree search over partial divisions with a small linear program at each node proposed the seven contacts. The deletions that we tried were guided by a necessary condition for single bodies. None of this search enters the proof. The 34 patches without partner in Table~\ref{data} are traces of the four deleted sticks. They affect the shape of the bodies but do not block anything.
+
+\section{Relation to other work}\label{related}
+Natarajan \cite{N} conjectured that two hands and translations always suffice for convex objects; \cite{SS} disproved this. Snoeyink and Stolfi used balanced sets of seven force and torque vectors, one linear program for each subset, and mention the size of the enumeration ($2^{30}$ subsets before reductions). Our test for one division is the same in substance. What is new here is the example with fewer bodies, integer data, and a case list that covers all divisions and can be checked without linear programming. Guibas et al.\ \cite{G} gave a polynomial-time method that decides whether a polyhedral assembly has a division with an infinitesimal motion.
+
+A different question goes back to Fejes T\'oth and Heppes \cite{FTH}: when is \emph{each single body} immovable while all others are fixed? Seamons \cite{S} recently showed that six tetrahedra can have this property and that six is the minimum. That preprint notes that blocking every division into two rigid groups is a stronger, separate problem. Its six tetrahedra do not answer the question treated here, because two hands can take them apart. In the numbering of \cite{S}, translate the group $\{0,1,2\}$ in direction $(10,10,1)$. For each of the nine pairs $i\in\{0,1,2\}$, $j\in\{3,4,5\}$, Table~1 of \cite{S} gives a plane that separates $i$ from $j$, and all nine outward normals of the moving bodies have negative scalar product with this direction (between $-4093$ and $-57$). So the group moves to infinity without a collision. The compactness argument in Lemma~\ref{seven}(b) also appears in \cite{S}.
+
+We searched arXiv, Zenodo, DataCite, GitHub, the works listed by OpenAlex as citing \cite{SS}, and the web on 24 December 2026 and found no earlier example with fewer than 30 bodies for two hands and arbitrary rigid motions. Such a search can miss work.
+
+\section{Limits}
+\begin{itemize}
+\item We do not claim that 26 is the least possible number.
+\item The patches are very small: their corners lie within about $10^4$ of the centre, while coordinates reach $3.3\cdot10^{10}$. The example is a mathematical object. A printed or machined copy with ordinary tolerances would not reproduce the contacts.
+\item The proof depends on a computation. The programs are short and use exact arithmetic, but they have not been verified formally.
+\item \emph{Use of AI.} The construction, the proofs, the programs and this text were produced with heavy use of AI systems. A separate AI review re-derived the argument and re-checked the geometry and all 1419 lines with a program of its own. No human expert and no journal has reviewed this work.
+\end{itemize}
+
+\section{Data and programs}
+The repository contains the data, both programs, the test with damaged data and the script for Figure~\ref{fig}. The command \texttt{sh run.sh} repeats all checks. The programs need only Python 3.8 or later and a C compiler.
+
+\begin{thebibliography}{9}
+\bibitem{SS} J.~Snoeyink and J.~Stolfi, ``Objects that cannot be taken apart with two hands,'' \emph{Discrete \& Computational Geometry}, vol.~12, pp.~367--384, 1994. doi:10.1007/BF02574386. Definitions and Section~6 were read in the version of Technical Report TR-93-31, University of British Columbia, 1993.
+\bibitem{AH} M.~Abrahamsen and D.~Halperin, ``Ten problems in geobotics,'' \emph{Computing in Geometry and Topology}, vol.~5, no.~1, pp.~10:1--10:34, 2026. doi:10.57717/cgt.v5i1.85. Quoted from arXiv:2408.12657v2, p.~15.
+\bibitem{N} B.~K.~Natarajan, ``On planning assemblies,'' in \emph{Proc.\ 4th Annual Symposium on Computational Geometry}, pp.~299--308, 1988. doi:10.1145/73393.73424.
+\bibitem{G} L.~J.~Guibas, D.~Halperin, H.~Hirukawa, J.-C.~Latombe, and R.~H.~Wilson, ``Polyhedral assembly partitioning using maximally covered cells in arrangements of convex polytopes,'' \emph{International Journal of Computational Geometry \& Applications}, vol.~8, no.~2, pp.~179--199, 1998. doi:10.1142/S0218195998000102.
+\bibitem{FTH} L.~Fejes T\'oth and A.~Heppes, ``\"Uber stabile K\"orpersysteme,'' \emph{Compositio Mathematica}, vol.~15, pp.~119--126, 1962--1964.
+\bibitem{S} J.~W.~G.~Seamons, ``Six tetrahedra attain the minimum for relative stability in space,'' Zenodo preprint, 17 December 2026. doi:10.5281/zenodo.25314088.
+\end{thebibliography}
+
+\begin{table}[p]
+\caption{The complete geometry. Rows with a number are contacts of bodies $i<j$, and $n$ points from $i$ to $j$. Rows with a dash are patches of body $i$ alone. Each patch consists of the six points (\ref{patch}).}
+\label{data}
+\centering
+\fontsize{7}{7.9}\selectfont
+\input{table.tex}
+\end{table}
+\end{document}

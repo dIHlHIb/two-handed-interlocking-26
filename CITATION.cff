@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Twenty-Six Convex Bodies That Cannot Be Taken Apart With Two Hands"
+type: dataset
+authors:
+  - alias: dIHlHIb
+    name: dIHlHIb
+date-released: 2026-12-24
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  An assembly of 26 convex polyhedra with integer vertices that cannot be taken apart with two hands by arbitrary rigid
+  motions, with an exact certificate for all 33,554,431 divisions and two separate checkers.
+references:
+  - type: article
+    title: "Objects that cannot be taken apart with two hands"
+    authors:
+      - family-names: Snoeyink
+        given-names: Jack
+      - family-names: Stolfi
+        given-names: Jorge
+    journal: "Discrete & Computational Geometry"
+    volume: 12
+    start: 367
+    end: 384
+    year: 1994
+    doi: 10.1007/BF02574386
