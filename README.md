@@ -27,7 +27,8 @@ It takes a few seconds of computing time and does the following:
    other body can start to move.
 2. `verify/check.c`, 128-bit integers and other formulas: the same geometry and cases; all 33,554,431 divisions are
    visited one by one.
-3. `tests/test_tamper.py`: damaged data are rejected.
+3. `tests/test_tamper.py`: damaged data are rejected, nine changes of the geometry or certificate by both checkers and a
+   reversed loosening motion by the Python checker (the C program does not read that list).
 4. `verify/six_tetrahedra.py`: a comparison with a recent preprint, see below.
 
 ## Data (plain text, integers)

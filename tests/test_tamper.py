@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Damaged data must be rejected by both checkers. usage: test_tamper.py path/to/check_c"""
+"""Both checkers must reject the nine geometry and certificate changes. Only the Python checker reads the
+loosening list and must reject its reversed motion. usage: test_tamper.py path/to/check_c"""
 import shutil
 import subprocess
 import sys
