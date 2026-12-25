@@ -22,7 +22,7 @@ The proof is in [paper/paper.pdf](paper/paper.pdf) (6 pages). It rests on a list
 This needs Python 3.8 or later (standard library only) and a C compiler with 128-bit integers (gcc or clang).
 It takes a few seconds of computing time and does the following:
 
-1. `verify/check.py`, exact fractions: the bodies are disjoint, the 113 contacts are real, every case passes the
+1. `verify/check.py`, exact fractions: the bodies have disjoint interiors, the 113 contacts are real, every case passes the
    seven-contact test, and the cases cover every division once. It also checks that after removal of any one body some
    other body can start to move.
 2. `verify/check.c`, 128-bit integers and other formulas: the same geometry and cases; all 33,554,431 divisions are
@@ -65,3 +65,11 @@ says so, and two hands can take those six tetrahedra apart by one translation (`
 
 Programs: MIT ([LICENSE](LICENSE)). Text, figure and data: CC BY 4.0 ([LICENSE-CC-BY-4.0.md](LICENSE-CC-BY-4.0.md)).
 To cite, see [CITATION.cff](CITATION.cff).
+
+## Lean verification
+
+The main theorem is proved in Lean only in part. Part (a) of Theorem 1 is proved in coordinates: for every one of the 2^25 - 1 divisions, the only six-coordinate velocity that satisfies all contact inequalities is zero. The coordinates may come from any ordered system with the scalar laws listed in STATUS.md. Lean checks these laws for the integers and has no real-number instance here. Part (b), that the given position is isolated among all allowed positions, is not proved in Lean, and so neither is the conclusion that the bodies cannot be taken apart by continuous motions. The step from the listed points to solid convex bodies with disjoint interiors and the local argument at a contact also remain in the paper.
+
+Lean also checks the 60 generating points per body, a separating plane for each of the 325 pairs, and the strict velocity inequalities after each deletion.
+
+Run `sh check.sh` with Lean 4.19.0 and Std. See [STATUS.md](STATUS.md) for the assumptions and the different elimination certificate.
