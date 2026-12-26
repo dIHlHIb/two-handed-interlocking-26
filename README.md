@@ -15,6 +15,23 @@ interiors that may touch, arbitrary continuous rigid motions, no relative motion
 The proof is in [paper/paper.pdf](paper/paper.pdf) (6 pages). It rests on a list of 1419 cases that together cover all
 2^25 - 1 = 33,554,431 divisions. Each case is settled by seven contacts and the signs of seven integer determinants.
 
+## Lean verification
+
+The main theorem is proved in Lean 4 in coordinates. This covers Theorem 1(a), Theorem 1(b) and the conclusion that no
+continuous two-hand motion moves either group, for every one of the 2^25 - 1 divisions. The numbers may come from any
+ordered system with the laws listed in [STATUS.md](STATUS.md). The step from these coordinates to ordinary Euclidean
+space is not proved in Lean. It consists of standard facts: the real numbers satisfy the listed laws, support
+inequalities describe convex hulls and their interiors, unit quaternions with translations give all rigid motions, and
+continuous motions satisfy the listed continuity laws.
+
+`Lock.assembly` is the final theorem. It starts from the integer tables and forbids only overlap of open interiors, so
+touching is allowed. Lean also checks the 60 generating points per body, a separating plane for each of the 325 pairs,
+nonempty and disjoint interiors, and the strict velocity inequalities after each deletion. That a motion then exists
+after a deletion is proved only in the paper.
+
+Run `sh check.sh` with Lean 4.19.0 and Std. See [STATUS.md](STATUS.md) for the exact model and the different elimination
+certificate.
+
 ## Check it
 
     sh run.sh
@@ -65,11 +82,3 @@ says so, and two hands can take those six tetrahedra apart by one translation (`
 
 Programs: MIT ([LICENSE](LICENSE)). Text, figure and data: CC BY 4.0 ([LICENSE-CC-BY-4.0.md](LICENSE-CC-BY-4.0.md)).
 To cite, see [CITATION.cff](CITATION.cff).
-
-## Lean verification
-
-The main theorem is proved in Lean only in part. Part (a) of Theorem 1 is proved in coordinates: for every one of the 2^25 - 1 divisions, the only six-coordinate velocity that satisfies all contact inequalities is zero. The coordinates may come from any ordered system with the scalar laws listed in STATUS.md. Lean checks these laws for the integers and has no real-number instance here. Part (b), that the given position is isolated among all allowed positions, is not proved in Lean, and so neither is the conclusion that the bodies cannot be taken apart by continuous motions. The step from the listed points to solid convex bodies with disjoint interiors and the local argument at a contact also remain in the paper.
-
-Lean also checks the 60 generating points per body, a separating plane for each of the 325 pairs, and the strict velocity inequalities after each deletion.
-
-Run `sh check.sh` with Lean 4.19.0 and Std. See [STATUS.md](STATUS.md) for the assumptions and the different elimination certificate.
